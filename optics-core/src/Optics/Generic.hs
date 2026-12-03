@@ -362,6 +362,7 @@ instance (a ~ Void0, b ~ Void0) => GConstructor name Void0 Void0 a b where
 -- >>> toListOf (gplate @Char) noG
 -- "ice"
 --
+-- >>> :set -XStandaloneDeriving
 -- >>> deriving instance Generic NoG
 --
 -- >>> toListOf (gplate @Char) noG

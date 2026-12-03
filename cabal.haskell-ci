@@ -1,9 +1,0 @@
-branches:       master
--- - GHC 9.2 sometimes doesn't resolve TypeError for JoinKinds
-docspec:        >=9.4
-tests:          True
-benchmarks:     True
-jobs-selection: uniform
-
--- turn head hackage off
-head-hackage: False

@@ -1,0 +1,5 @@
+branches:
+- master
+doctest:
+  # GHC 9.2 sometimes doesn't resolve TypeError for JoinKinds
+  ghc: '>=9.4'
