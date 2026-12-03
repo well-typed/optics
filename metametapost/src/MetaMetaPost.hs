@@ -2,7 +2,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 module MetaMetaPost where
 
-import           Control.Applicative    (liftA2)
 import           Control.Monad.State
 import           Data.Foldable          (traverse_)
 import           Data.Kind              (Type)
@@ -66,9 +65,9 @@ instance GTraversableWithIndex '[] '[] '[] a b where
     gitraverse' _ Nil = pure Nil
 
 instance (GTraversableWithIndex is xs ys x y, i ~ '[], x ~ x', y ~ y') => GTraversableWithIndex (i ': is) (x ': xs) (y ': ys) x' y' where
-    gitraverse' f (I x :* xs) = liftA2 (\y ys -> I y :* ys)
-        (f (Z Nil) x)
-        (gitraverse' (f . S) xs)
+    gitraverse' f (I x :* xs) = (\y ys -> I y :* ys)
+        <$> f (Z Nil) x
+        <*> gitraverse' (f . S) xs
 
 gitraverse :: (Applicative f, IsEnumType i, IsProductType s xs, IsProductType t ys, GTraversableWithIndex (Code i) xs ys a b) => (i -> a -> f b) -> s -> f t
 gitraverse f xs = review productRep <$> gitraverse' (\i a -> f (review (rep % sop) i) a) (view productRep xs)

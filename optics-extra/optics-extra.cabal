@@ -27,6 +27,8 @@ source-repository head
 
 common language
     ghc-options:        -Wall -Wcompat
+    if impl(ghc >=9.14)
+      ghc-options:      -Wno-pattern-namespace-specifier
 
     default-language:   Haskell2010
 
