@@ -399,10 +399,12 @@ instance HasName Con where
     RecC n tys               -> (`RecC` tys) <$> f n
     InfixC l n r             -> (\n' -> InfixC l n' r) <$> f n
     ForallC bds ctx con      -> ForallC bds ctx <$> (toLensVL name) f con
-    GadtC ns argTys retTy    ->
-      (\n -> GadtC [n] argTys retTy) <$> f (head ns)
-    RecGadtC ns argTys retTy ->
-      (\n -> RecGadtC [n] argTys retTy) <$> f (head ns)
+    GadtC (n : _) argTys retTy    ->
+      (\n' -> GadtC [n'] argTys retTy) <$> f n
+    RecGadtC (n : _) argTys retTy ->
+      (\n' -> RecGadtC [n'] argTys retTy) <$> f n
+    GadtC [] _ _    -> error "HasName Con: GadtC without names"
+    RecGadtC [] _ _ -> error "HasName Con: RecGadtC without names"
 
 instance HasName Foreign where
   name = lensVL $ \f -> \case
