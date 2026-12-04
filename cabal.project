@@ -12,4 +12,4 @@ packages:
 packages:
   metametapost/*.cabal
 
-tests: true
+tests: True
