@@ -58,7 +58,7 @@ jobs:
       id: setup
       run: |
         mkdir -p "$RUNNER_TEMP"/.ghcup/bin
-        curl -fsSL -o "$RUNNER_TEMP"/.ghcup/bin/ghcup "https://downloads.haskell.org/ghcup/$(uname -m)-linux-ghcup"
+        curl -fsSL -o "$RUNNER_TEMP"/.ghcup/bin/ghcup "https://downloads.haskell.org/ghcup/0.2.7.1/$(uname -m)-linux-ghcup-0.2.7.1"
         chmod +x "$RUNNER_TEMP"/.ghcup/bin/ghcup
         export GHCUP_INSTALL_BASE_PREFIX="$RUNNER_TEMP" PATH="$RUNNER_TEMP/.ghcup/bin:$PATH"
         echo "GHCUP_INSTALL_BASE_PREFIX=$RUNNER_TEMP" >> "$GITHUB_ENV"

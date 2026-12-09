@@ -1,4 +1,4 @@
-# optics-th-0.5 (2026-??-??)
+# optics-th-0.5 (2026-12-10)
 * Drop support for GHC older than 9.2.
 * Require `optics-core >= 0.5`.
 

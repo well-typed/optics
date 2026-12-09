@@ -1,4 +1,4 @@
-# indexed-profunctors-0.1.2.0 (2026-??-??)
+# indexed-profunctors-0.1.2.0 (2026-12-10)
 * Drop support for GHC older than 9.2.
 * Add a `Cochoice` instance for `Star`.
 

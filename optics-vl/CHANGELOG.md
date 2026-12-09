@@ -1,4 +1,4 @@
-# optics-vl-0.3 (2026-??-??)
+# optics-vl-0.3 (2026-12-10)
 * Drop support for GHC older than 9.2.
 * Re-export `GetterVL`, `getterVL` and `toGetterVL` as well as `FoldVL`,
   `foldVL` and `toFoldVL` from `optics-core`.
