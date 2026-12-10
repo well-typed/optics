@@ -1,4 +1,4 @@
-# optics-extra-0.5 (2026-??-??)
+# optics-extra-0.5 (2026-12-10)
 * Drop support for GHC older than 9.2.
 * Add `Each`, `Cons`, `Snoc`, `Ixed` and `AsEmpty` instances for the strict boxed
   vector from `Data.Vector.Strict`, along with the `Data.Vector.Strict.Optics`

@@ -1,4 +1,4 @@
-# template-haskell-optics-0.4 (2026-??-??)
+# template-haskell-optics-0.4 (2026-12-10)
 * Drop support for GHC older than 9.2.
 * Require `th-abstraction >= 0.6`.
 * Remove the `FamFlavour` prisms `_TypeFam` and `_DataFam`. `FamFlavour` was
